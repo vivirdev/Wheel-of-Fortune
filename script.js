@@ -550,13 +550,14 @@
     createLetterButtons();
     updateScoreDisplay();
     spinBtn.disabled = false;
-    solveBtn.disabled = true;
+    solveBtn.disabled = false;
     setMessage('סובב/י את הגלגל כדי להתחיל!');
     confettiContainer.innerHTML = '';
   }
 
   // ── Event Listeners ───────────────────────────────────────
   spinBtn.addEventListener('click', spinWheel);
+  canvas.addEventListener('click', () => { if (!isSpinning && !canGuess) spinWheel(); });
   newGameBtn.addEventListener('click', () => newGame(false));
 
   // ── Init ──────────────────────────────────────────────────
