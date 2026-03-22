@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>גלגל המזל</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="confetti-container"></div>
+
+    <header>
+        <h1 class="game-title">גלגל המזל</h1>
+        <div class="score-panel">
+            <div class="score-box">
+                <span class="score-label">סיבוב נוכחי</span>
+                <span id="round-score" class="score-value">$0</span>
+            </div>
+            <div class="score-box total">
+                <span class="score-label">סה"כ בבנק</span>
+                <span id="total-score" class="score-value">$0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="message-bar" class="message-bar">סובב/י את הגלגל כדי להתחיל!</div>
+
+        <div class="puzzle-section">
+            <div class="category-label">קטגוריה: <span id="category" dir="ltr">—</span></div>
+            <div id="puzzle-board" class="puzzle-board" dir="ltr"></div>
+        </div>
+
+        <div class="game-area">
+            <div class="wheel-container">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheel-canvas" width="400" height="400"></canvas>
+                <button id="spin-btn" class="spin-btn">סובב!</button>
+            </div>
+
+            <div class="controls">
+                <div class="letter-section">
+                    <h3>עיצורים</h3>
+                    <div id="consonants" class="letter-grid" dir="ltr"></div>
+                </div>
+                <div class="letter-section">
+                    <h3>תנועות ($250)</h3>
+                    <div id="vowels" class="letter-grid" dir="ltr"></div>
+                </div>
+                <div class="action-buttons">
+                    <button id="solve-btn" class="action-btn solve-btn" disabled>פתור את החידה</button>
+                    <button id="new-game-btn" class="action-btn new-game-btn">משחק חדש</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="solve-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>פתור את החידה</h2>
+            <input type="text" id="solve-input" dir="ltr" placeholder="Type your answer..." autocomplete="off">
+            <div class="modal-buttons">
+                <button id="solve-submit" class="action-btn solve-btn">שלח</button>
+                <button id="solve-cancel" class="action-btn">ביטול</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
